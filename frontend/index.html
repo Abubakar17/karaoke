@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GroupChat Karaoke</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>🎤 GroupChat Karaoke</h1>
+    <p class="tagline">Turn your group's voice notes into one shared karaoke track.</p>
+  </header>
+
+  <!-- ============ UPLOAD VIEW ============ -->
+  <section id="upload-view" class="view">
+    <form id="upload-form" class="card">
+      <div class="grid-2">
+        <label class="field">
+          <span>Instrumental (backing track)</span>
+          <input type="file" id="instrumental" accept="audio/*" required />
+        </label>
+        <label class="field">
+          <span>Full song (for vocal reference)</span>
+          <input type="file" id="full-song" accept="audio/*" required />
+        </label>
+      </div>
+
+      <div class="singers-header">
+        <h2>Singers <small>(2–6)</small></h2>
+        <button type="button" id="add-singer" class="btn ghost">+ Add singer</button>
+      </div>
+      <div id="singers"></div>
+
+      <label class="checkbox">
+        <input type="checkbox" id="skip-demucs" />
+        Skip Demucs separation (use full mix as reference — faster, lower quality)
+      </label>
+
+      <button type="submit" id="submit-btn" class="btn primary">Build karaoke mix</button>
+      <p id="form-error" class="error" hidden></p>
+    </form>
+  </section>
+
+  <!-- ============ PROGRESS VIEW ============ -->
+  <section id="progress-view" class="view" hidden>
+    <div class="card center">
+      <div class="spinner"></div>
+      <h2 id="progress-msg">Starting…</h2>
+      <div class="progress-track"><div id="progress-bar" class="progress-fill"></div></div>
+      <p id="progress-pct" class="muted">0%</p>
+    </div>
+  </section>
+
+  <!-- ============ RESULT / DAW VIEW ============ -->
+  <section id="result-view" class="view" hidden>
+    <div class="daw card">
+      <div class="daw-controls">
+        <button id="play-btn" class="btn primary">▶ Play</button>
+        <span id="time-readout" class="time">0:00 / 0:00</span>
+        <a id="download-link" class="btn ghost" download>⬇ Download MP3</a>
+        <button id="restart-btn" class="btn ghost">New mix</button>
+      </div>
+      <div class="daw-stage">
+        <canvas id="daw-canvas"></canvas>
+        <canvas id="playhead-canvas"></canvas>
+      </div>
+      <audio id="audio" preload="auto"></audio>
+    </div>
+  </section>
+
+  <script src="app.js"></script>
+</body>
+</html>

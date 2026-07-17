@@ -1,0 +1,22 @@
+# GroupChat Karaoke — Python dependencies
+#
+# System prerequisites (NOT pip-installable):
+#   * ffmpeg          -> audio decode/encode (MP3 export)
+#   * rubberband-cli  -> high-quality time-stretch (used by pyrubberband)
+# See README.md for install instructions.
+
+fastapi==0.111.0
+uvicorn[standard]==0.30.1
+python-multipart==0.0.9
+
+numpy==1.26.4
+scipy==1.13.1
+soundfile==0.12.1
+librosa==0.10.2.post1
+pyloudnorm==0.1.1
+pyrubberband==0.3.0
+pydub==0.25.1
+
+# Vocal separation. Heavy (pulls torch). Can be skipped via SKIP_DEMUCS=1,
+# in which case the full-song mix is used as the vocal reference instead.
+demucs==4.0.1

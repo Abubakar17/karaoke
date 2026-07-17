@@ -1,0 +1,1 @@
+"""GroupChat Karaoke backend package."""
